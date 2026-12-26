@@ -1,66 +1,46 @@
 # MARK 38 — VAANI S2S MODEL
 
 **Repository:** https://github.com/thevloger2024/VAANI-S2S-MODEL  
+**Project:** MARK 38 — VAANI S2S (Speech-to-Speech)  
 **Default branch:** main  
-**Current plan:** R6 Master S2S Execution Plan (2026-12-26)  
-**Project direction:** Hindi-first, local-first, real-time conversational voice intelligence.
+**Direction:** Hindi-first, local-first, real-time conversational voice intelligence.
 
 ## What VAANI is building
 
-VAANI is a real-time voice interaction system, not only a TTS or ASR model. It is designed to listen continuously, understand Hindi/Hinglish conversation, maintain context, respond naturally, synthesize a permissioned target voice, and support interruption while speaking.
+VAANI is a complete speech-to-speech interaction system, not a standalone text-to-speech package. Its intended pipeline is microphone/audio input → VAD/AEC/noise processing → Hindi/Hinglish ASR → local dialogue engine → turn-taking and speech planning → VAANI-owned response speech generation → audio output. A native full-duplex model is a separate research track.
 
-The plan deliberately contains two tracks:
-1. A reliable hybrid streaming cascade (audio → VAD/AEC → Hindi ASR → local dialogue LLM → speech planner → VAANI-owned streaming speech generation → playback).
-2. A native full-duplex research track in which user and assistant audio streams are modeled concurrently.
+## Current verified status
 
-The cascade is the first implementation path. Native duplex models are benchmarked independently and are not treated as production-ready just because they are available.
+- R6 architecture, model research, system contracts, safety rules, implementation plan and phase acceptance documents are present.
+- MARK 38 has its own R1 speech-generation scaffold under `services/speech-generation/tts`. It includes typed contracts, Hindi/Hinglish text preparation, prosody metadata, acoustic-token/audio-decoder interfaces, a local Maya 2 Native adapter scaffold and WAV checks.
+- The R1 archive has a checksum-verified reconstruction tool. GitHub Actions run #2 passed archive reconstruction and **12 CPU-only tests on Python 3.10 and 12/12 on Python 3.12**.
+- R1 is a scaffold and test-double package, **not a trained VAANI model or a verified speech engine**. No model checkpoint has been trained, Maya weights have not been loaded, no real generated WAV has been assessed, and target-speaker identity/permission has not passed review.
+- The combined legacy R3 S2S + R4/R5 TTS archive was removed from the active tree because it mixed separate project work. Its former commit remains in Git history; it must not be reconstructed as active work. The separate VAANI-owned R1 scaffold is the current speech-generation baseline.
 
-**Project boundary:** VAANI's speech-generation stage is an internal part of MARK 38's S2S pipeline. Its code, contracts, data, model selection, configurations, and release evidence must be independently maintained in this repository. It must not import, depend on, or silently reuse MARK 39 — CHITRA TTS assets or implementation.
+## What is not complete
+
+- No end-to-end VAANI S2S runtime or real-time voice conversation is implemented.
+- Microphone capture, AEC/noise suppression, production VAD, Hindi ASR benchmark, local dialogue LLM, realtime gateway, turn controller, barge-in and output cancellation have not passed integration tests.
+- Maya 2 Native adapter inference, local model artifacts, GPU setup, offline inference and generated speech listening have not been verified on the owner's computer.
+- The selected reference phrase still needs exact human transcript review and specific permission confirmation; no voice-identity acceptance has been recorded.
+- Native full-duplex model inference/IndicFDB-FDB evaluation, model training/adaptation, Android deployment and release gates remain pending.
 
 ## Start here
 
-1. [VAANI Master S2S Execution Plan](docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md)
-2. [Project Rules and Repository Boundary](PROJECT_RULES.md)
-3. [Model Selection Research](docs/research/MODEL_SELECTION_2026-12-26.md)
-4. [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
-5. [Environment and Hardware Matrix](docs/environments/ENVIRONMENT_AND_HARDWARE_MATRIX.md)
-6. [Repository Worktree](docs/planning/REPOSITORY_WORKTREE.md)
-7. [Phase Deliverables](docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md)
-8. [Implementation Checklist](docs/planning/IMPLEMENTATION_CHECKLIST.md)
+1. [Current VAANI status and remaining work](docs/PROJECT_STATUS_2026-12-26.md)
+2. [VAANI Master S2S Execution Plan](docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md)
+3. [Project Rules and Repository Boundary](PROJECT_RULES.md)
+4. [R1 speech-generation scaffold](services/speech-generation/tts/README.md)
+5. [TTS Model Architecture](docs/architecture/TTS_MODEL_ARCHITECTURE.md)
+6. [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+7. [Implementation Checklist](docs/planning/IMPLEMENTATION_CHECKLIST.md)
+8. [Phase Deliverables and Acceptance](docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md)
+9. [Project Separation Audit](docs/governance/PROJECT_SEPARATION_AUDIT_2026-12-26.md)
 
-## Engineering documents
+## Project separation rule
 
-- [Realtime Audio and Turn-Taking](docs/architecture/REALTIME_AUDIO_AND_TURN_TAKING.md)
-- [Service Contracts](docs/architecture/SERVICE_CONTRACTS.md)
-- [Native Duplex Research Track](docs/architecture/NATIVE_DUPLEX_RESEARCH_TRACK.md)
-- [Dataset and Training Plan](docs/research/DATASET_AND_TRAINING_PLAN.md)
-- [Development and Operations Workflows](docs/workflows/DEVELOPMENT_AND_OPERATIONS_WORKFLOWS.md)
-- [Test Strategy and Release Gates](docs/testing/TEST_STRATEGY_AND_RELEASE_GATES.md)
-- [License, Privacy and Voice Safety](docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md)
-- [TTS Model Architecture](docs/architecture/TTS_MODEL_ARCHITECTURE.md)\n- [TTS R1 Scaffold Package](services/speech-generation/tts/README.md)\n- [Project Separation Audit](docs/governance/PROJECT_SEPARATION_AUDIT_2026-12-26.md)
-- [Observability, Recovery and Rollback](docs/operations/OBSERVABILITY_FAILURE_RECOVERY_ROLLBACK.md)
-- [ADR-001: Hybrid First](docs/decisions/ADR-001-HYBRID-FIRST-NATIVE-DUPLEX-LATER.md)
-- [Research Source Register](docs/research/SOURCE_REGISTER_2026-12-26.md)
+MARK 38 VAANI S2S and MARK 39 CHITRA TTS are independent repositories and models. VAANI owns its own response-speech subsystem. It must not import, depend on, or silently reuse CHITRA code, recordings, transcripts, datasets, weights, dependencies, runtime services or documentation. The TTS stage inside VAANI does not make VAANI the CHITRA project.
 
-## VAANI TTS R1 scaffold status\n\nThe repository now contains the versioned R1 modular TTS source archive, a checksum-verified reconstruction script, and a dedicated CPU-only CI workflow. Its typed acoustic-token, neural audio decoder, prosody and speaker-profile interfaces plus Maya adapter are scaffold code only. The 12-test local suite covers contracts and mock components; actual Maya weights, target-machine GPU inference, a permission-approved reference phrase, speaker-identity acceptance, and a separately trained vocoder remain pending. This is MARK 38's own speech-generation stage and does not depend on MARK 39 CHITRA.\n\n## Current status — important
+## Evidence rule
 
-This commit adds a detailed execution plan and architecture. It does **not** mean:
-- a VAANI runtime has been implemented;
-- a model has been trained from scratch;
-- local inference has been verified on the user's PC;
-- the original target voice has been authorized or passed identity testing;
-- full-duplex interaction has passed IndicFDB/FDB;
-- production release is available.
-
-A capability moves from planned to implemented only with code; from implemented to tested only with a reproducible report; and from tested to released only after all release gates and owner approval.
-
-## Core rules
-
-- Preserve all existing Git history; never force-push.
-- Keep MARK 38 independent from other projects.
-- Keep MARK 39 — CHITRA TTS MODEL strictly separate from MARK 38. Do not mix their code, datasets, recordings, transcripts, weights, configurations, dependencies, runtime services, documentation, build artifacts, or development logs.
-- No cloud voice API is a required runtime dependency.
-- Do not silently replace the target voice.
-- Do not commit private voice recordings, model checkpoints, datasets, credentials or local environment reports.
-- Check exact model/dataset licenses and voice consent.
-- No P0/P1 release with a known critical defect.
+A capability is planned until code exists, implemented only with source, tested only with reproducible test evidence, and verified/released only after real target-machine and owner acceptance gates pass. A green scaffold CI is not proof of production speech generation or end-to-end S2S.

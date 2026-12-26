@@ -1,54 +1,41 @@
 # MARK 38 / MARK 39 — Repository Separation Audit
 
 **Audit date:** 2026-12-26  
-**Repositories:** `thevloger2024/VAANI-S2S-MODEL` (MARK 38) and `thevloger2024/CHITRA-TTS-MODEL` (MARK 39)  
-**Scope:** Public `main` branch tracked files, repository trees, project rules, architecture, manifests and active Python package metadata.
+**Repositories:** `thevloger2024/VAANI-S2S-MODEL` (MARK 38) and `thevloger2024/CHITRA-TTS-MODEL` (MARK 39).  
+**Scope:** public `main` branch tracked files, current trees, rules, project docs, source namespaces and available CI evidence.
 
-## Findings
+## Current findings
 
-### Confirmed separation
-- The recursive trees contained 37 tracked file blobs in VAANI and 68 in CHITRA at audit time. No tracked file blob SHA was identical across the two repositories.
-- CHITRA's executable Python package is namespaced under `prototype/python/chitra_tts/`. Its `pyproject.toml` declares no runtime dependencies.
-- VAANI's current tree contains architecture, plans, governance/research documents and a legacy import bundle; it has no active application source or dependency manifest and no CHITRA import path.
-- CHITRA's project registry and rules identify it as MARK 39 and prohibit modifying or depending on VAANI. VAANI's rules independently prohibit copying CHITRA code, data, weights, dependencies or documentation.
-- The references to the other project's name in rules, README and historical audit records are boundary/provenance references, not runtime dependencies.
+- Current tree scan: VAANI has 33 tracked file blobs; CHITRA has 104. No identical Git blob SHA was found between the two repositories.
+- CHITRA's active Python package is namespaced under `prototype/python/chitra_tts/`; its base `pyproject.toml` has no runtime dependencies.
+- VAANI has its own separately namespaced speech-generation R1 scaffold under `services/speech-generation/tts/`. It reconstructs from its own six-part source archive and has its own tests and dedicated workflow.
+- VAANI's R1 source package is not CHITRA code. No CHITRA source import or CHITRA runtime dependency was found in VAANI.
+- Both Rulebooks explicitly prohibit cross-project copying of source, recordings/transcripts, datasets, checkpoints/weights, dependencies, runtime services, build artifacts and logs.
+- The projects may mention one another by name in separation rules; that is governance, not an executable cross-project dependency.
 
-### Mixed legacy archive found in VAANI
-VAANI's former `research/import/IMPORT-MANIFEST.md` described a 44-file archive containing both:
-- MARK 38 / R3 S2S architecture and project research; and
-- separate R4/R5 TTS execution plans, TTS lab and model smoke-test scripts, WAV validators, tests, templates and 55 Hindi golden test cases.
+## Mixed legacy archive and correction
 
-Because this was one combined archive and the complete file-level ownership of each embedded item had not been established, it was not safe to keep it as active VAANI content or to copy the unverified bundle into CHITRA.
+VAANI's former `research/import` bundle combined MARK 38 R3 S2S research with separate R4/R5 TTS execution plans, lab scripts, WAV validators, test assets and 55 Hindi text cases. The file-level ownership of the combined bundle was not safely separable from its archive manifest.
 
-### Correction applied
-- Removed the combined archive's manifest, checksum list and 13 binary parts from the current VAANI `main` tree.
-- Updated VAANI README and project rules so its speech-generation stage is explicitly VAANI-owned and does not depend on CHITRA.
-- Recorded this audit and the disposition in VAANI governance documentation and changelog.
-- Preserved Git history; this was a normal forward commit, not a history rewrite or force-push.
-- Did not modify any CHITRA file.
+Correction applied:
+- Removed the archive manifest, checksums and 13 binary parts from the current VAANI main tree.
+- Removed stale active README linkage and clarified that the current VAANI speech-generation stage is independently owned.
+- Preserved all earlier Git history; no history rewrite or force-push was used.
+- Did not copy the mixed archive into CHITRA.
+
+## VAANI R1 scaffold status
+
+- Current active source location: `services/speech-generation/tts`.
+- It contains its own R1 archive, checksum-verified reconstruction helper, typed interfaces, frontend/prosody metadata, acoustic-token/audio-decoder contracts and Maya adapter scaffold.
+- GitHub Actions run #2 passed archive reconstruction and 12 CPU-only tests on Python 3.10 and 12/12 on Python 3.12.
+- This proves the scaffold contracts only. No Maya weights were downloaded or loaded, no actual generated WAV, no user-PC GPU inference, no speaker identity/permission acceptance, and no full S2S runtime have been verified.
 
 ## Important boundary notes
 
-- A speech-generation/TTS stage inside VAANI's S2S cascade is expected. That does not make VAANI the CHITRA project; VAANI must implement and verify its own S2S response-audio stage.
-- Both projects may mention the ASSET-007 identifier. An identifier is not shared media: source recordings, exact transcripts, crops, embeddings, generated audio, keys and consent records must remain separate and must not be copied between projects.
-- Public upstream model names or research citations appearing independently in both projects do not establish code, weight or dataset sharing.
+- A TTS/speech-generation stage inside VAANI's S2S pipeline is expected. It is owned by MARK 38 and is not supplied by CHITRA.
+- The shared label ASSET-007 does not mean private source audio, exact transcript, crops, embeddings, generated audio, access keys or consent records can be copied across project workspaces.
+- Similar public upstream model names or research citations are not proof of shared code/data/weights.
 
 ## Verification limits
 
-- This audit covers the public tracked files on the inspected `main` branches. It cannot inspect local working copies, untracked files, private storage, personal devices or files outside GitHub.
-- No identical tracked Git blobs were found, but byte-identical files are only one class of overlap; the mixed archive was identified by its own manifest.
-- No runtime tests, model inference, voice similarity checks or audio listening tests were run. VAANI currently has no active runtime source in its tracked tree.
-
-
-## Follow-up — VAANI-owned TTS scaffold added
-
-- Added only VAANI-specific TTS architecture notes and a separately namespaced MARK 38 scaffold source archive under `services/speech-generation/tts`.
-- The scaffold is part of VAANI's own S2S response pipeline; no CHITRA repository code or assets were used.
-- No Chitra dependency, cross-project runtime call or shared private dataset was introduced.
-
-
-## Follow-up — VAANI TTS R1 CI verification
-
-- The checksum-pinned archive reconstructed successfully on GitHub Actions.
-- Python 3.10 and 3.12 jobs both passed the CPU-only 12-test contract suite.
-- The R1 scaffold remains distinct from a trained or inferred speech model.
+This audit covers the public tracked files on inspected main branches. It cannot inspect untracked files, local working copies, private storage, personal devices or files outside GitHub. Byte-identical blobs were checked; this does not prove no conceptual similarities. No real inference, listening tests or physical device checks were run.

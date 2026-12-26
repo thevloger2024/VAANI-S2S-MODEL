@@ -169,12 +169,12 @@ See docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md and docs/research/DATASE
 ## 13. How to execute next
 
 1. Read this plan, then the environment matrix and model selection report.
-2. Reconstruct and verify the existing R3–R5 archive from research/import.
+2. Do not reconstruct the removed combined R3 S2S + R4/R5 TTS archive; it was mixed-scope and is retained only in prior Git history. For current speech-generation work, use the separate VAANI-owned R1 scaffold under services/speech-generation/tts and verify its own pinned checksum.
 3. Create a clean local clone; do not initialize a separate Git history.
 4. Run hardware preflight; record OS, GPU, VRAM, RAM, CUDA, driver, Python, and storage.
 5. Create a minimal, pinned environment and run CPU-only unit tests.
-6. Run one Hindi WAV test with the simplest permitted TTS backend.
-7. Run Maya 2 Native inference separately and capture a WAV + exact model/runtime manifest.
+6. Complete the R1 scaffold package preflight and reference-permission gate.
+7. Only after the owner machine, model terms, exact reference transcript and permissions pass, load the locally approved Maya 2 Native artifacts and produce a real Hindi WAV with a model/runtime manifest.
 8. Run Qwen3-ASR streaming tests on the same Hindi scenarios.
 9. Build the first vertical slice with typed events and cancellation.
 10. Only then benchmark naturalness, target-voice similarity, and native duplex.
