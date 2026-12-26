@@ -10,10 +10,12 @@
 VAANI is a real-time voice interaction system, not only a TTS or ASR model. It is designed to listen continuously, understand Hindi/Hinglish conversation, maintain context, respond naturally, synthesize a permissioned target voice, and support interruption while speaking.
 
 The plan deliberately contains two tracks:
-1. A reliable hybrid streaming cascade (audio → VAD/AEC → Hindi ASR → local dialogue LLM → speech planner → streaming TTS → playback).
+1. A reliable hybrid streaming cascade (audio → VAD/AEC → Hindi ASR → local dialogue LLM → speech planner → VAANI-owned streaming speech generation → playback).
 2. A native full-duplex research track in which user and assistant audio streams are modeled concurrently.
 
 The cascade is the first implementation path. Native duplex models are benchmarked independently and are not treated as production-ready just because they are available.
+
+**Project boundary:** VAANI's speech-generation stage is an internal part of MARK 38's S2S pipeline. Its code, contracts, data, model selection, configurations, and release evidence must be independently maintained in this repository. It must not import, depend on, or silently reuse MARK 39 — CHITRA TTS assets or implementation.
 
 ## Start here
 
@@ -35,13 +37,10 @@ The cascade is the first implementation path. Native duplex models are benchmark
 - [Development and Operations Workflows](docs/workflows/DEVELOPMENT_AND_OPERATIONS_WORKFLOWS.md)
 - [Test Strategy and Release Gates](docs/testing/TEST_STRATEGY_AND_RELEASE_GATES.md)
 - [License, Privacy and Voice Safety](docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md)
+- [Project Separation Audit](docs/governance/PROJECT_SEPARATION_AUDIT_2026-12-26.md)
 - [Observability, Recovery and Rollback](docs/operations/OBSERVABILITY_FAILURE_RECOVERY_ROLLBACK.md)
 - [ADR-001: Hybrid First](docs/decisions/ADR-001-HYBRID-FIRST-NATIVE-DUPLEX-LATER.md)
 - [Research Source Register](docs/research/SOURCE_REGISTER_2026-12-26.md)
-
-## Earlier research
-
-The R3 S2S research and R4/R5 TTS execution research are preserved in the prior import package under research/import. See [Import Manifest](research/import/IMPORT-MANIFEST.md) for reconstruction and archive checksums.
 
 ## Current status — important
 
