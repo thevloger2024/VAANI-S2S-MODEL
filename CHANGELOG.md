@@ -32,3 +32,9 @@
 - Registered MARK 38 — VAANI S2S MODEL.
 - Added earlier R3–R5 research/execution archive and project workflow records.
 - See prior Git history and research/import/IMPORT-MANIFEST.md.
+
+
+## 2026-12-26 — VAANI TTS R1 CI verification
+- GitHub Actions run #2: https://github.com/thevloger2024/VAANI-S2S-MODEL/actions/runs/51965133914.
+- Both Python 3.10 and 3.12 jobs passed archive SHA-256 reconstruction, safe ZIP validation and the 12 CPU-only architecture/contract tests.
+- This validates the R1 scaffold package only. Maya model loading, real inference, local GPU, audio listening and speaker identity are still not verified.

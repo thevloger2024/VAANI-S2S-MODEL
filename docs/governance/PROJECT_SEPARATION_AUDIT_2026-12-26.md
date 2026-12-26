@@ -45,3 +45,10 @@ Because this was one combined archive and the complete file-level ownership of e
 - Added only VAANI-specific TTS architecture notes and a separately namespaced MARK 38 scaffold source archive under `services/speech-generation/tts`.
 - The scaffold is part of VAANI's own S2S response pipeline; no CHITRA repository code or assets were used.
 - No Chitra dependency, cross-project runtime call or shared private dataset was introduced.
+
+
+## Follow-up — VAANI TTS R1 CI verification
+
+- The checksum-pinned archive reconstructed successfully on GitHub Actions.
+- Python 3.10 and 3.12 jobs both passed the CPU-only 12-test contract suite.
+- The R1 scaffold remains distinct from a trained or inferred speech model.

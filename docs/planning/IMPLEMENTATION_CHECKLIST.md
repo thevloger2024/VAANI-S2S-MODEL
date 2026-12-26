@@ -11,7 +11,7 @@ This checklist tracks work that must be evidenced. Checking an item in this plan
 - [ ] CPU tests pass
 - [ ] Model cache/offline policy documented
 
-## VAANI TTS R1 scaffold\n- [x] Modular contracts, frontend/prosody, backend interfaces and local Maya adapter scaffold packaged\n- [x] 12 CPU-only contract/architecture tests pass locally\n- [ ] Repository Python 3.10/3.12 R1 CI workflow passes\n- [ ] Clean package installation and offline adapter preflight on target machine\n- [ ] Actual local Maya inference produces a valid WAV\n- [ ] Human listening, pronunciation and target-speaker acceptance\n\n## First Hindi speech
+## VAANI TTS R1 scaffold\n- [x] Modular contracts, frontend/prosody, backend interfaces and local Maya adapter scaffold packaged\n- [x] 12 CPU-only contract/architecture tests pass locally\n- [x] Repository Python 3.10/3.12 R1 CI workflow passes — run #2, SHA verification and 12 tests per interpreter\n- [ ] Clean package installation and offline adapter preflight on target machine\n- [ ] Actual local Maya inference produces a valid WAV\n- [ ] Human listening, pronunciation and target-speaker acceptance\n\n## First Hindi speech
 - [ ] Standalone Hindi WAV generated
 - [ ] WAV integrity report passes
 - [ ] Human listening review recorded
