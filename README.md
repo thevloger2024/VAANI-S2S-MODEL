@@ -18,12 +18,13 @@ The cascade is the first implementation path. Native duplex models are benchmark
 ## Start here
 
 1. [VAANI Master S2S Execution Plan](docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md)
-2. [Model Selection Research](docs/research/MODEL_SELECTION_2026-12-26.md)
-3. [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
-4. [Environment and Hardware Matrix](docs/environments/ENVIRONMENT_AND_HARDWARE_MATRIX.md)
-5. [Repository Worktree](docs/planning/REPOSITORY_WORKTREE.md)
-6. [Phase Deliverables](docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md)
-7. [Implementation Checklist](docs/planning/IMPLEMENTATION_CHECKLIST.md)
+2. [Project Rules and Repository Boundary](PROJECT_RULES.md)
+3. [Model Selection Research](docs/research/MODEL_SELECTION_2026-12-26.md)
+4. [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+5. [Environment and Hardware Matrix](docs/environments/ENVIRONMENT_AND_HARDWARE_MATRIX.md)
+6. [Repository Worktree](docs/planning/REPOSITORY_WORKTREE.md)
+7. [Phase Deliverables](docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md)
+8. [Implementation Checklist](docs/planning/IMPLEMENTATION_CHECKLIST.md)
 
 ## Engineering documents
 
@@ -58,6 +59,7 @@ A capability moves from planned to implemented only with code; from implemented 
 
 - Preserve all existing Git history; never force-push.
 - Keep MARK 38 independent from other projects.
+- Keep MARK 39 — CHITRA TTS MODEL strictly separate from MARK 38. Do not mix their code, datasets, recordings, transcripts, weights, configurations, dependencies, runtime services, documentation, build artifacts, or development logs.
 - No cloud voice API is a required runtime dependency.
 - Do not silently replace the target voice.
 - Do not commit private voice recordings, model checkpoints, datasets, credentials or local environment reports.
