@@ -1,0 +1,18 @@
+# SHA-256 checksums for VAANI S2S research import (2026-12-26)
+# Reconstructed archive
+b3c33885fba1ad42136b537f925cdd2fb611beb7e8d2e54d4ff9b7d235ef47f0  VAANI_S2S_MODEL_IMPORT_2026-12-26.tar.xz
+
+# Ordered binary parts (concatenate in this order)
+28d6c6e65fa91d37a3abb5eb730598855e12cbeef792c5db164d60b44455dc1d  research/import/parts/part00.bin
+1564c070151126e35f6ad52ee0f36b1dbc5bdde547e199ad2b6326a05e7f7327  research/import/parts/part01.bin
+d1a8f7189ab23f796572d181dc28f3742dbef7c3951bf1f633db22a69f55ca9a  research/import/parts/part02.bin
+76d70dff91f8b6341bec469437ee342ab40a4a092d933fe155963c948cf2454f  research/import/parts/part03.bin
+4fb8802e5d14b59de11d4de6321d584ac52c2871fce7980c89030903423eeacc  research/import/parts/part04.bin
+5ced54b3a9c953d8f5c280279bf5e0c8d396bcc2be2856007556340da8a67d2d  research/import/parts/part05a.bin
+f68a80e7a73f34f60afc5fa813d90cd6d722d91435215461c750c376728c152c  research/import/parts/part05b.bin
+1f4ea87abe8fa494e786414b7f8fcea77fd1b318adbb009dcb510b9ec16e005a  research/import/parts/part05c.bin
+af356ef7b74d16832aecba017b9d0b64129ea44b2876abeecb9082d302ae0571  research/import/parts/part05d.bin
+ec5210a0a47dc2f5e8063cf66ab5dd031456d924bf97c2ffd58fb498662a5ddb  research/import/parts/part06a.bin
+e5b6a7853d8bacdcee13110c6ae6d76aada0cee10d784d3eec117c052663f9ce  research/import/parts/part06b.bin
+f76b2bac390396ff9f100c5fbd81c5e8085fedd5d79848b9d2d67f0d092ad91e  research/import/parts/part06c.bin
+07b7b7cfdb12b8b5cadcc31daf7d6ae6d52a72929790faf5e7d94d3db74455a7  research/import/parts/part06d.bin
