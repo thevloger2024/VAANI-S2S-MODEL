@@ -1,0 +1,39 @@
+name: VAANI TTS R1 scaffold tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/speech-generation/tts/**"
+      - "docs/architecture/TTS_MODEL_ARCHITECTURE.md"
+      - ".github/workflows/vaani-tts-r1-tests.yml"
+  pull_request:
+    paths:
+      - "services/speech-generation/tts/**"
+      - "docs/architecture/TTS_MODEL_ARCHITECTURE.md"
+      - ".github/workflows/vaani-tts-r1-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Reconstruct and verify R1 source archive
+        run: |
+          python services/speech-generation/tts/scripts/reconstruct_r1.py --extract-to "${{ runner.temp }}/vaani-tts-r1"
+      - name: Run CPU-only contract and architecture tests
+        working-directory: ${{ runner.temp }}/vaani-tts-r1/vaani-tts-r1
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
