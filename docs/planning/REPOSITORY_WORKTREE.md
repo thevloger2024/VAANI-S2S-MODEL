@@ -1,6 +1,6 @@
 # VAANI Planned Repository Worktree and File Tree
 
-This is the target structure. It describes the intended ownership and location of modules; it is not a claim that the runtime code already exists. Directories are created when their milestone begins. The current repository also retains the R3–R5 historical import under research/import.
+This is the target structure. It describes the intended ownership and location of modules; it is not a claim that the runtime code already exists. Directories are created when their milestone begins. The current repository no longer contains the mixed legacy R3 S2S + R4/R5 TTS archive in its active tree; the old commit remains in Git history. MARK 38 TTS scaffold source is versioned under services/speech-generation/tts.
 
     VAANI-S2S-MODEL/
     ├── README.md
@@ -200,7 +200,7 @@ This is the target structure. It describes the intended ownership and location o
     │   ├── ISSUE_TEMPLATE/
     │   └── PULL_REQUEST_TEMPLATE.md
     └── research/
-        └── import/                       # immutable R3–R5 historical archive
+    └── (no combined R3 S2S + R4/R5 TTS import archive in the active tree)
 
 ## Tree rules
 
@@ -211,3 +211,12 @@ This is the target structure. It describes the intended ownership and location o
 - each service owns its tests and typed contracts.
 - native-duplex experiments cannot alter the cascade release path without an ADR and regression report.
 - create directories progressively; this plan is not a request to add empty placeholder files everywhere.
+
+
+## VAANI TTS R1 scaffold — current tracked location
+
+- `services/speech-generation/tts/README.md` — package ownership, reconstruction and limitations.
+- `services/speech-generation/tts/r1-archive/part00.b64` through `part05.b64` — pinned source archive parts; do not edit independently.
+- `services/speech-generation/tts/scripts/reconstruct_r1.py` — checksum-verified, path-safe reconstruction.
+- `docs/architecture/TTS_MODEL_ARCHITECTURE.md` — design and implementation-vs-pending status.
+- `.github/workflows/vaani-tts-r1-tests.yml` — CPU-only Python 3.10/3.12 contract test workflow.

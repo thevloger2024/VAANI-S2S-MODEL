@@ -38,3 +38,10 @@ Because this was one combined archive and the complete file-level ownership of e
 - This audit covers the public tracked files on the inspected `main` branches. It cannot inspect local working copies, untracked files, private storage, personal devices or files outside GitHub.
 - No identical tracked Git blobs were found, but byte-identical files are only one class of overlap; the mixed archive was identified by its own manifest.
 - No runtime tests, model inference, voice similarity checks or audio listening tests were run. VAANI currently has no active runtime source in its tracked tree.
+
+
+## Follow-up — VAANI-owned TTS scaffold added
+
+- Added only VAANI-specific TTS architecture notes and a separately namespaced MARK 38 scaffold source archive under `services/speech-generation/tts`.
+- The scaffold is part of VAANI's own S2S response pipeline; no CHITRA repository code or assets were used.
+- No Chitra dependency, cross-project runtime call or shared private dataset was introduced.

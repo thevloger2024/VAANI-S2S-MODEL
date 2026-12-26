@@ -1,5 +1,13 @@
 # Changelog — MARK 38 VAANI S2S MODEL
 
+## 2026-12-26 — VAANI TTS R1 scaffold source package and repeatable tests
+- Added the R1 modular TTS source archive under services/speech-generation/tts/r1-archive as six encoded parts; the reconstruction helper checks the archive SHA-256 before extraction and blocks path traversal.
+- Added services/speech-generation/tts/scripts/reconstruct_r1.py and a dedicated Python 3.10/3.12 CPU-only GitHub Actions workflow.
+- Added the TTS architecture document covering acoustic-token generation, integrated neural voice generation, neural audio decoder boundaries, prosody, speaker identity, permissions and current limitations.
+- Local CPU contract/architecture suite: 12/12 tests passed in the working container. The repository workflow must still verify the new main-branch package.
+- This is an R1 modular scaffold, not a trained VAANI model. Maya weights, GPU inference, real audio samples, voice permission/identity acceptance, a learned emotion model and an independent vocoder remain pending.
+- No Chitra source, recordings, transcripts, data, dependencies, model weights or runtime was copied into VAANI.
+
 ## 2026-12-26 — Project-boundary audit and legacy archive isolation
 - Audited the current main trees of MARK 38 VAANI S2S and MARK 39 CHITRA TTS.
 - Found no identical tracked Git blobs between the two repositories and no CHITRA source import or runtime dependency in VAANI.

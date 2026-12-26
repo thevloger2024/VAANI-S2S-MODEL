@@ -37,12 +37,12 @@ The cascade is the first implementation path. Native duplex models are benchmark
 - [Development and Operations Workflows](docs/workflows/DEVELOPMENT_AND_OPERATIONS_WORKFLOWS.md)
 - [Test Strategy and Release Gates](docs/testing/TEST_STRATEGY_AND_RELEASE_GATES.md)
 - [License, Privacy and Voice Safety](docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md)
-- [Project Separation Audit](docs/governance/PROJECT_SEPARATION_AUDIT_2026-12-26.md)
+- [TTS Model Architecture](docs/architecture/TTS_MODEL_ARCHITECTURE.md)\n- [TTS R1 Scaffold Package](services/speech-generation/tts/README.md)\n- [Project Separation Audit](docs/governance/PROJECT_SEPARATION_AUDIT_2026-12-26.md)
 - [Observability, Recovery and Rollback](docs/operations/OBSERVABILITY_FAILURE_RECOVERY_ROLLBACK.md)
 - [ADR-001: Hybrid First](docs/decisions/ADR-001-HYBRID-FIRST-NATIVE-DUPLEX-LATER.md)
 - [Research Source Register](docs/research/SOURCE_REGISTER_2026-12-26.md)
 
-## Current status — important
+## VAANI TTS R1 scaffold status\n\nThe repository now contains the versioned R1 modular TTS source archive, a checksum-verified reconstruction script, and a dedicated CPU-only CI workflow. Its typed acoustic-token, neural audio decoder, prosody and speaker-profile interfaces plus Maya adapter are scaffold code only. The 12-test local suite covers contracts and mock components; actual Maya weights, target-machine GPU inference, a permission-approved reference phrase, speaker-identity acceptance, and a separately trained vocoder remain pending. This is MARK 38's own speech-generation stage and does not depend on MARK 39 CHITRA.\n\n## Current status — important
 
 This commit adds a detailed execution plan and architecture. It does **not** mean:
 - a VAANI runtime has been implemented;
