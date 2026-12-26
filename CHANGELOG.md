@@ -1,5 +1,13 @@
 # Changelog — MARK 38 VAANI S2S MODEL
 
+## 2026-12-26 — TTS Model Architecture R1
+- Added docs/architecture/TTS_MODEL_ARCHITECTURE.md covering the acoustic model, neural voice generation, neural audio decoder/vocoder boundary, prosody/emotion controls, and protected voice identity/style.
+- Recorded Maya 2 Native as the primary local integrated-TTS candidate while keeping the acoustic-token and decoder interfaces replaceable.
+- Added explicit implemented-vs-pending status; no pretrained inference, target-voice acceptance, learned emotion model, or independent vocoder is claimed.
+- Private reference audio, derived WAV, transcripts, consent records and model weights remain outside Git.
+- CPU-only modular scaffold and 12 passing unit tests were delivered separately as VAANI_TTS_MODEL_ARCHITECTURE_MARK38_R1.zip; target-model/GPU inference is still pending.
+- Changed by: ChatGPT through the connected GitHub integration at the owner's request.
+
 ## 2026-12-26 — R6 Master S2S Execution Plan
 - Added a Hindi-first, local-first real-time conversational S2S engineering plan.
 - Defined hybrid streaming cascade as the first reliable implementation path and native full-duplex as a separate research track.
