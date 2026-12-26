@@ -1,59 +1,65 @@
 # MARK 38 — VAANI S2S MODEL
 
-**Project ID:** MARK 38  
-**Repository:** https://github.com/thevloger2024/VAANI-S2S-MODEL.git  
-**Default branch:** `main`  
-**Status:** Research and execution-planning import added. No production Speech-to-Speech model has been trained or released yet.
+**Repository:** https://github.com/thevloger2024/VAANI-S2S-MODEL  
+**Default branch:** main  
+**Current plan:** R6 Master S2S Execution Plan (2026-12-26)  
+**Project direction:** Hindi-first, local-first, real-time conversational voice intelligence.
 
-## Project identity
+## What VAANI is building
 
-VAANI is the independent MARK 38 Speech-to-Speech (S2S) model project. The current development direction is Hindi-first, local-first speech interaction, with a separately protected target speaker identity and a path toward multilingual and full-duplex conversation.
+VAANI is a real-time voice interaction system, not only a TTS or ASR model. It is designed to listen continuously, understand Hindi/Hinglish conversation, maintain context, respond naturally, synthesize a permissioned target voice, and support interruption while speaking.
 
-The project distinguishes:
-- **Speech intelligence:** audio capture, VAD, ASR, language understanding, dialogue, turn-taking, interruption handling.
-- **Speech generation:** Hindi text normalization, pronunciation, prosody planning, speaker conditioning, TTS/audio decoding, streaming and complete-audio validation.
-- **System integration:** local runtime, safe application boundary, observability, recovery, evaluation, and release gates.
+The plan deliberately contains two tracks:
+1. A reliable hybrid streaming cascade (audio → VAD/AEC → Hindi ASR → local dialogue LLM → speech planner → streaming TTS → playback).
+2. A native full-duplex research track in which user and assistant audio streams are modeled concurrently.
 
-## Research imported
+The cascade is the first implementation path. Native duplex models are benchmarked independently and are not treated as production-ready just because they are available.
 
-The research and execution snapshot is stored in [research/import/IMPORT-MANIFEST.md](research/import/IMPORT-MANIFEST.md). It describes how to reconstruct and verify the exact archive.
+## Start here
 
-The import contains 44 regular files, including:
-- Asset 007 S2S architecture and research blueprint (R3).
-- TTS execution research and plan (R4 archive and R5 active plan).
-- Model comparison, requirements, decisions, source catalog, open research gaps, and data/model governance.
-- TTS experiment scripts, environment preflight tools, WAV/audio validation, transcript scoring, model smoke-test scripts, and automated tests.
-- 55 Hindi golden test cases.
-- Archived R4 experiment material, retained for traceability and not treated as the active plan.
+1. [VAANI Master S2S Execution Plan](docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md)
+2. [Model Selection Research](docs/research/MODEL_SELECTION_2026-12-26.md)
+3. [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+4. [Environment and Hardware Matrix](docs/environments/ENVIRONMENT_AND_HARDWARE_MATRIX.md)
+5. [Repository Worktree](docs/planning/REPOSITORY_WORKTREE.md)
+6. [Phase Deliverables](docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md)
+7. [Implementation Checklist](docs/planning/IMPLEMENTATION_CHECKLIST.md)
 
-**Import integrity:** SHA-256 of reconstructed archive: `b3c33885fba1ad42136b537f925cdd2fb611beb7e8d2e54d4ff9b7d235ef47f0`.
+## Engineering documents
 
-## Approved project boundaries
+- [Realtime Audio and Turn-Taking](docs/architecture/REALTIME_AUDIO_AND_TURN_TAKING.md)
+- [Service Contracts](docs/architecture/SERVICE_CONTRACTS.md)
+- [Native Duplex Research Track](docs/architecture/NATIVE_DUPLEX_RESEARCH_TRACK.md)
+- [Dataset and Training Plan](docs/research/DATASET_AND_TRAINING_PLAN.md)
+- [Development and Operations Workflows](docs/workflows/DEVELOPMENT_AND_OPERATIONS_WORKFLOWS.md)
+- [Test Strategy and Release Gates](docs/testing/TEST_STRATEGY_AND_RELEASE_GATES.md)
+- [License, Privacy and Voice Safety](docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md)
+- [Observability, Recovery and Rollback](docs/operations/OBSERVABILITY_FAILURE_RECOVERY_ROLLBACK.md)
+- [ADR-001: Hybrid First](docs/decisions/ADR-001-HYBRID-FIRST-NATIVE-DUPLEX-LATER.md)
+- [Research Source Register](docs/research/SOURCE_REGISTER_2026-12-26.md)
 
-- Keep MARK 38 separate from other MARK repositories and applications.
-- Preserve all existing repository history and work.
-- Do not alter another application's voice or files without explicit approval.
-- Preserve the target/original voice asset; never silently replace it with a built-in or different speaker.
-- Prefer local inference; do not make a cloud voice API a required runtime dependency.
-- Do not commit credentials, private recordings, unlicensed datasets, or large model checkpoints.
-- Verify model and dataset licenses before downloading, training, distributing, or commercial use.
-- Record evidence; never label a planned feature as implemented or tested without a passing test report.
+## Earlier research
 
-## Project records
+The R3 S2S research and R4/R5 TTS execution research are preserved in the prior import package under research/import. See [Import Manifest](research/import/IMPORT-MANIFEST.md) for reconstruction and archive checksums.
 
-- [Master plan](MARK-38-MASTER-PLAN.md)
-- [Git workflow](GIT-WORKFLOW.md)
-- [Changelog](CHANGELOG.md)
-- [Research import manifest](research/import/IMPORT-MANIFEST.md)
-- [Research archive checksums](research/import/SHA256SUMS.txt)
+## Current status — important
 
-## Current verification state
-
-This commit imports planning, research, and a reproducible experiment package. It does **not** certify that:
+This commit adds a detailed execution plan and architecture. It does **not** mean:
+- a VAANI runtime has been implemented;
 - a model has been trained from scratch;
-- a model has run successfully on the user's PC;
-- Hindi speech from every test case has passed inference;
-- the original target voice has passed identity/similarity validation;
-- full-duplex conversation or production readiness has been achieved.
+- local inference has been verified on the user's PC;
+- the original target voice has been authorized or passed identity testing;
+- full-duplex interaction has passed IndicFDB/FDB;
+- production release is available.
 
-The first execution gate is to reconstruct and hash-check the archive, inspect the R5 README, run the hardware/environment preflight, and then run the smallest permitted Hindi WAV smoke test. Only after a real generated WAV and validation report exist should the next model-integration stage be approved.
+A capability moves from planned to implemented only with code; from implemented to tested only with a reproducible report; and from tested to released only after all release gates and owner approval.
+
+## Core rules
+
+- Preserve all existing Git history; never force-push.
+- Keep MARK 38 independent from other projects.
+- No cloud voice API is a required runtime dependency.
+- Do not silently replace the target voice.
+- Do not commit private voice recordings, model checkpoints, datasets, credentials or local environment reports.
+- Check exact model/dataset licenses and voice consent.
+- No P0/P1 release with a known critical defect.

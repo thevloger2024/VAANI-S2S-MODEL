@@ -1,94 +1,48 @@
 # MARK 38 — VAANI S2S MODEL: Master Plan
 
-**Status:** Initial registration / discovery stage  
-**Repository:** `thevloger2024/VAANI-S2S-MODEL`  
-**Default branch:** `main`
+**Current approved planning baseline:** R6 Master S2S Execution Plan · 2026-12-26  
+**Repository:** thevloger2024/VAANI-S2S-MODEL
 
-## 1. Purpose and scope
+## 1. Purpose
 
-Establish a separate project for VAANI S2S MODEL. The repository name indicates a speech-to-speech model direction, but the owner has not approved detailed product requirements or a technical design.
+Build a Hindi-first local real-time conversational voice system that can listen, understand, respond, speak in an authorized target voice, and handle interruption naturally. The product is a full voice interaction engine, not merely a TTS model.
 
-Do not treat assumptions about model architecture, voice identity, languages, datasets, training, inference, hardware, licensing, or distribution as requirements until they are reviewed and recorded.
+## 2. Architecture decision
 
-## 2. Non-negotiable project rules
+- Implement a reliable hybrid streaming cascade first.
+- Run native full-duplex Hindi model evaluation as an independent research track.
+- Do not select a model based on its name or parameter count; select using Hindi capability, license, voice-use restrictions, real-time behavior, hardware and VAANI benchmark results.
+- Keep cognition, speech planning, voice identity, TTS, input processing and output control in separate modules.
 
-1. Keep MARK 38 independent from all other MARK projects.
-2. Preserve existing work, assets, history, workflows, and documentation. Do not delete, overwrite, or replace completed work without approval.
-3. Develop gradually, one small foundation or capability at a time.
-4. Inspect repository documentation and current state before changes.
-5. Prefer verified incremental commits and pushes; avoid unnecessary pulls and repeated sync operations.
-6. Never force-push or silently rewrite remote history.
-7. Run relevant checks before reporting a capability complete.
-8. Record plans, requirements, decisions, changes, tests, and who changed what and when.
-9. Distinguish planned, implemented, tested, and released work.
+See [R6 Master Execution Plan](docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md) and [ADR-001](docs/decisions/ADR-001-HYBRID-FIRST-NATIVE-DUPLEX-LATER.md).
 
-## 3. Delivery stages
+## 3. Project boundaries
 
-### Stage 0 — Project discovery (current)
-- Confirm intended behavior and user scenarios.
-- Define input/output expectations and supported environments.
-- Identify language and voice requirements without assuming coverage.
-- Determine whether this is research, model development, inference/runtime, or a combination.
-- Record compute, offline, privacy, licensing, and distribution constraints.
-- Review future-provided files and preserve provenance.
+1. Preserve current files, commits and history.
+2. Keep MARK 38 separate from other projects.
+3. Prefer local inference; no hosted voice API is a required runtime dependency.
+4. Never silently replace the protected target voice.
+5. No model weights, private voice audio, raw datasets, credentials or secrets in Git.
+6. Verify model and dataset licenses, speaker consent and upstream dependencies.
+7. Record all implementation, test and release evidence.
+8. Never report a feature trained, implemented or tested without the corresponding artifact and report.
+9. Never force-push.
+10. Release objective: zero known critical defects, with documented limits and recovery.
 
-**Exit criteria:** Owner-approved requirements and documented scope.
+## 4. Requirements and decisions
 
-### Stage 1 — Technical foundation
-- Compare candidate approaches against approved requirements.
-- Document model/runtime choices and trade-offs.
-- Establish reproducible development and test environments.
-- Add dependency and license inventory.
-- Add minimal automated validation where appropriate.
+Detailed requirements and acceptance are in docs/plans/VAANI_S2S_MASTER_EXECUTION_PLAN.md. Model decisions are in docs/research/MODEL_SELECTION_2026-12-26.md. Data and voice rights are in docs/research/DATASET_AND_TRAINING_PLAN.md and docs/governance/LICENSE_PRIVACY_AND_VOICE_SAFETY.md.
 
-**Exit criteria:** Reproducible baseline with documented checks.
+## 5. Delivery stages
 
-### Stage 2 — First vertical capability
-- Implement only the smallest approved end-to-end capability.
-- Add deterministic tests and representative quality checks.
-- Record limitations and known failure cases.
-- Do not claim model training or voice cloning unless performed and appropriately authorized.
+M0 requirements → M1 environment → M2 first Hindi WAV → M3 ASR → M4 dialogue → M5 end-to-end call → M6 streaming/barge-in → M7 target voice → M8 natural conversation → M9 native duplex research → M10 adaptation/training → M11 multilingual → M12 release.
 
-**Exit criteria:** Evidence-backed test report and owner review.
+Each stage has explicit deliverables and a pass/fail gate. See docs/planning/PHASE_DELIVERABLES_AND_ACCEPTANCE.md.
 
-### Stage 3 — Incremental expansion
-- Add one approved capability at a time.
-- Preserve backwards compatibility where applicable.
-- Track quality, latency, resource use, and reliability only where requirements define them.
-- Keep changes isolated and traceable.
+## 6. Repository structure
 
-### Stage 4 — Release readiness
-- Review licensing, data provenance, safety, reproducibility, packaging, and documentation.
-- Run the relevant complete test suite.
-- Publish only approved artifacts with version and checksum records.
+The intended full worktree is documented in docs/planning/REPOSITORY_WORKTREE.md. The structure is a target plan; modules are created progressively and are not represented as implemented today.
 
-## 4. Requirement register
+## 7. Current status
 
-Detailed functional and technical requirements have not yet been approved. Add new requirements with an identifier, source, acceptance criteria, status, and date.
-
-| ID | Requirement | Acceptance criteria | Status |
-|---|---|---|---|
-| R-001 | Keep MARK 38 independent | No unapproved cross-project changes or dependencies | Accepted |
-| R-002 | Develop incrementally and preserve completed work | Changes are scoped, logged, and verified | Accepted |
-| R-003 | Use push-first Git collaboration without unsafe history rewrites | Follow `GIT-WORKFLOW.md`; no force-push | Accepted |
-| R-004 | Define detailed S2S scope before choosing implementation | Owner-approved scope is recorded here | Pending |
-
-## 5. Decision register
-
-| ID | Decision | Reason | Date | Status |
-|---|---|---|---|---|
-| D-001 | Register as MARK 38 — VAANI S2S MODEL | Owner supplied repository and requested a new MARK project | 2026-12-26 | Accepted |
-| D-002 | Do not assume architecture or model requirements from the repository name | Avoid unsupported technical decisions | 2026-12-26 | Accepted |
-| D-003 | Prefer incremental verified pushes and minimize unnecessary pulls | Owner's explicit workflow preference | 2026-12-26 | Accepted |
-
-## 6. Change control
-
-Before each implementation batch:
-1. Inspect this plan, changelog, and relevant files.
-2. Record the intended change and affected paths.
-3. Avoid overlapping edits and preserve unrelated work.
-4. Run relevant checks.
-5. Record exact outcomes, including failures and blockers.
-6. Commit and push verified changes when safe.
-
-Update this plan whenever requirements, architecture, scope, or major decisions change.
+Research and planning documents are present. Runtime services, model training, target-voice approval, hardware-specific inference, and full-duplex production tests remain to be performed.
