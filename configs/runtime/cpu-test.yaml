@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "cpu-test",
+  "bind_host": "127.0.0.1",
+  "bind_port": 8765,
+  "offline_only": true,
+  "use_test_doubles": true,
+  "language_policy": "hi-first",
+  "delivery_mode": "stream",
+  "log_level": "INFO"
+}

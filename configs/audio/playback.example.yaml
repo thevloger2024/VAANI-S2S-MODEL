@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "sample_rate_hz": 24000,
+  "channels": 1,
+  "sample_format": "pcm_s16le",
+  "chunk_duration_ms": 80,
+  "jitter_buffer_target_chunks": 2,
+  "jitter_buffer_max_chunks": 64,
+  "max_out_of_order_wait_chunks": 4,
+  "loopback_render_reference": true,
+  "default_delivery_mode": "stream"
+}

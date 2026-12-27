@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "fail_closed_on_missing_profile": true,
+  "allow_silent_fallback_speaker": false,
+  "require_permission_verified": true,
+  "require_permission_record_id": true,
+  "required_purpose": "synthetic_speech",
+  "require_sha256_match": true,
+  "min_reference_seconds": 3.0,
+  "max_reference_seconds": 10.0,
+  "require_mono": true,
+  "prohibited_cloning_models": ["LingoIITGN/Manushya-7B", "bodhan-ai/indic-speak"]
+}

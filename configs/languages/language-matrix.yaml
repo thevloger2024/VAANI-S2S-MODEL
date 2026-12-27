@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "primary_language": "hi",
+  "languages": [
+    {"code": "hi", "name": "Hindi", "tier": "primary", "asr_verified": false, "tts_verified": false, "status": "scaffold_only"},
+    {"code": "hi-Latn", "name": "Hinglish", "tier": "primary", "asr_verified": false, "tts_verified": false, "status": "text_frontend_only"},
+    {"code": "en", "name": "English (India)", "tier": "secondary", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "bn", "name": "Bengali", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "mr", "name": "Marathi", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "ta", "name": "Tamil", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "te", "name": "Telugu", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "gu", "name": "Gujarati", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "kn", "name": "Kannada", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "ml", "name": "Malayalam", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "pa", "name": "Punjabi", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "or", "name": "Odia", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"},
+    {"code": "as", "name": "Assamese", "tier": "multilingual_m11", "asr_verified": false, "tts_verified": false, "status": "planned"}
+  ]
+}

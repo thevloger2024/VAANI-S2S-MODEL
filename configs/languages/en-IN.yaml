@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "language": "en-IN",
+  "code": "en",
+  "script": "Latn",
+  "locale_currency_symbol": "₹",
+  "sentence_delimiters": [".", "?", "!", "\n"],
+  "thinking_pause_markers": ["well", "actually", "um", "uh", "hmm", "so"],
+  "approved_backchannels": ["hmm", "okay", "right"],
+  "max_backchannel_cooldown_ms": 6000,
+  "pronunciation_overrides": {
+    "VAANI": "Vaani",
+    "S2S": "S to S"
+  }
+}

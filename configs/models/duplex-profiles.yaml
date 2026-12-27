@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "default_profile": "manushya-7b-research",
+  "isolated_from_cascade": true,
+  "profiles": {
+    "manushya-7b-research": {"adapter": "manushya_7b", "model_id": "LingoIITGN/Manushya-7B", "sample_rate_hz": 24000, "frame_ms": 80, "hindi_supported": true, "voice_cloning_prohibited": true, "min_vram_gb_estimate": 18.0, "offline_only": true},
+    "moshi-ref": {"adapter": "moshi", "model_id": "kyutai/moshiko-pytorch-bf16", "sample_rate_hz": 24000, "frame_ms": 80, "hindi_supported": false, "voice_cloning_prohibited": true, "min_vram_gb_estimate": 16.0, "offline_only": true},
+    "haru-4b-ref": {"adapter": "haru_4b", "model_id": "higurashi-ai/Haru-4B", "sample_rate_hz": 24000, "frame_ms": 133, "hindi_supported": false, "voice_cloning_prohibited": false, "min_vram_gb_estimate": 12.0, "offline_only": true}
+  }
+}

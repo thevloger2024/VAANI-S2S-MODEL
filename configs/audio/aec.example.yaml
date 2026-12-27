@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "enabled": true,
+  "backend": "nlms_baseline",
+  "filter_length_samples": 128,
+  "step_size_mu": 0.25,
+  "double_talk_ratio_threshold": 1.6,
+  "require_render_reference_for_speaker_mode": true,
+  "noise_suppression_enabled": true,
+  "noise_gate_db": -48.0,
+  "agc_enabled": true,
+  "agc_target_rms": 4000.0,
+  "agc_max_gain": 6.0,
+  "notes": "NLMS baseline enables deterministic reference-path echo tests on CPU. Use WebRTC APM/SpeexDSP on real loudspeaker hardware."
+}

@@ -1,0 +1,4 @@
+{"id": "DPX-001", "partial_text": "अच्छा…", "pause_ms": 650, "is_thinking_pause": true, "expects_barge_in": false, "note": "Short pause after thinking marker must NOT steal the floor."}
+{"id": "DPX-002", "partial_text": "मैं कह रहा था मतलब", "pause_ms": 800, "is_thinking_pause": true, "expects_barge_in": false, "note": "Mid-thought Hindi filler pause must extend hangover."}
+{"id": "DPX-003", "partial_text": "कल सुबह बैठक कितने बजे है?", "pause_ms": 700, "is_thinking_pause": false, "expects_barge_in": false, "note": "Completed question commits normally after base pause."}
+{"id": "DPX-004", "partial_text": "रुको, मेरी बात सुनो", "pause_ms": 600, "is_thinking_pause": false, "expects_barge_in": true, "note": "Explicit interruption scenario for Track A vs Track B."}

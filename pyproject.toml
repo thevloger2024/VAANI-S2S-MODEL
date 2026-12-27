@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaani-s2s"
+version = "0.1.0"
+description = "MARK 38 — VAANI Hindi-first, local-first real-time Speech-to-Speech runtime and evaluation toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+server = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+  "wsproto>=1.2",
+]
+audio = [
+  "numpy>=1.26",
+  "soundfile>=0.12",
+  "sounddevice>=0.5",
+]
+ml-asr = [
+  "torch>=2.4",
+  "transformers>=4.48",
+]
+ml-tts-maya = [
+  "torch>=2.4",
+  "soundfile>=0.12",
+  "numpy>=1.26",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[project.scripts]
+vaani = "vaani_cli.main:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = [
+  "packages/contracts",
+  "packages/audio-core",
+  "packages/text-core",
+  "packages/metrics",
+  "packages/logging",
+  "packages/common",
+  "packages/model-adapters",
+  "services/audio-ingress",
+  "services/speech-perception",
+  "services/conversation-controller",
+  "services/cognition",
+  "services/speech-planner",
+  "services/voice-registry",
+  "services/speech-generation",
+  "services/audio-egress",
+  "services/session-manager",
+  "services/realtime-gateway",
+  "services/native-duplex-lab",
+  "apps/cli",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = [
+  "packages/contracts",
+  "packages/audio-core",
+  "packages/text-core",
+  "packages/metrics",
+  "packages/logging",
+  "packages/common",
+  "packages/model-adapters",
+  "services/audio-ingress",
+  "services/speech-perception",
+  "services/conversation-controller",
+  "services/cognition",
+  "services/speech-planner",
+  "services/voice-registry",
+  "services/speech-generation",
+  "services/audio-egress",
+  "services/session-manager",
+  "services/realtime-gateway",
+  "services/native-duplex-lab",
+  "apps/cli",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+  ".git",
+  "services/speech-generation/tts/r1-archive",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+ignore_missing_imports = true
+strict_optional = true

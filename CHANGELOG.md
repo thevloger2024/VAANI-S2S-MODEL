@@ -1,5 +1,14 @@
 # Changelog — MARK 38 VAANI S2S MODEL
 
+## 2026-12-27 — Modular S2S runtime, gateway, WebRTC, PyAV, CLI, 205-case eval, tests & pending list
+- Added root packaging/governance configs: `pyproject.toml`, `.python-version`, `.gitignore`, `.gitattributes`, `.env.example`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `configs/`, `models/registry.yaml`, `data/schemas/`, `data/manifests/dataset_manifest.schema.json`.
+- Added zero-dependency Python 3.10+ core packages: `vaani_contracts`, `vaani_common`, `vaani_logging`, `vaani_metrics`, `vaani_audio_core` (incl. NLMS-AEC baseline, resampler, ring buffer, WAV checks, optional PyAV OGG/Opus->24kHz WAV transcoder), `vaani_text_core` (Hindi/Hinglish frontend, entities, chunker), `vaani_model_adapters`.
+- Added all Track A runtime services + Track B isolated research lab: `audio-ingress`, `speech-perception`, `conversation-controller`, `cognition`, `speech-planner`, `voice-registry` (with PyAV support in `prepare-voice`), `speech-generation` (runtime adapters + stream assembler + `r1_bridge.py`, preserving `tts/r1-archive/` untouched), `audio-egress`, `session-manager`, `realtime-gateway` (localhost-only FastAPI + WebSocket + real `aiortc` WebRTC `/api/sessions/{id}/webrtc/offer`), `native-duplex-lab` (Manushya-7B voice-cloning block, Haru-4B Hindi exclusion).
+- Added `apps/cli/`, `apps/web-client/index.html`, `evaluation/` (205 golden Hindi/Hinglish/entity/disfluency cases + duplex scenarios), `scripts/` (preflight, boundary audit, dataset manifest audit, manifest verifier, smoke, eval harness, release gate check, rollback planner), `deployment/` (Docker CPU/GPU template, systemd example, WSL2 guide, CI workflow template).
+- Added `tests/` covering unit, contract, integration, realtime (live HTTP, WebSocket, and `aiortc` WebRTC signaling), security/boundary, and 30-minute-simulated 120-turn soak tests.
+- Verified on CPU-only VM (no GPU, no weights downloaded): `pytest` 29/29 PASS, `ruff` clean, `mypy` 72/72 source files clean, boundary audit 222 files / 0 findings, smoke PASS, eval harness 205/205 text+entity PASS, 120-turn soak PASS (0 gaps, 0 underruns, 168 stale chunks dropped), preserved R1 archive SHA-256 verified + 12/12 unittest PASS.
+- Added `PENDING_ITEMS.md` and `docs/PROJECT_STATUS_2026-12-27.md` honestly documenting everything blocked by GPU, private voice consent, physical audio devices, legal license choice, and human listening review.
+
 ## 2026-12-26 — VAANI TTS R1 scaffold source package and repeatable tests
 - Added the R1 modular TTS source archive under services/speech-generation/tts/r1-archive as six encoded parts; the reconstruction helper checks the archive SHA-256 before extraction and blocks path traversal.
 - Added services/speech-generation/tts/scripts/reconstruct_r1.py and a dedicated Python 3.10/3.12 CPU-only GitHub Actions workflow.

@@ -32,21 +32,23 @@ This checklist tracks current MARK 38 deliverables. A checkbox is checked only w
 - [ ] Human pronunciation, naturalness and target-speaker listening/identity acceptance.
 - [ ] Add an independently trained decoder/vocoder only if the selected model actually requires one; Maya currently uses an integrated decoder.
 
-## End-to-end S2S
-- [ ] Audio device capture and resampling.
-- [ ] AEC, noise suppression and gain control verified.
-- [ ] Production VAD and adaptive endpointing.
+## End-to-end S2S (code & CPU test-double layer vs real hardware/model layer)
+- [x] Typed event envelope (28+ events), schema-version rejection, 16 error codes, and idempotent `CancellationToken`.
+- [x] Pure-Python audio core: WAV integrity, timestamp-preserving resampling, ring buffer, DC blocker, noise gate, AGC, and NLMS-AEC baseline.
+- [x] CPU adaptive energy+ZCR VAD, Hindi/Hinglish/English detector, `ReplayASRBackend`, and offline-only `Qwen3ASRAdapter` / `IndicConformerAdapter`.
+- [x] Session state machine, monotonic `generation_id`, Hindi thinking-pause guard, barge-in arbiter, and safe backchannel policy.
+- [x] Committed-only conversation memory, AI disclosure/anti-loop policy, allowlisted idempotent confirmation-gated tool router, and offline `QwenLocalLLMAdapter`.
+- [x] Speech planner enforcing committed text only, pronunciation overrides, and `complete` mode for critical entities.
+- [x] Versioned fail-closed voice registry (consent/expiry/revocation/SHA-256/duration) + draft manifest builder (`verified: false`).
+- [x] Output jitter/reorder/dedupe/gap/voice-pin controller, atomic cancel, and `RecordingLoopbackSink` AEC render reference loop.
+- [x] Localhost-only FastAPI + WebSocket realtime gateway, accessible web console (`apps/web-client/index.html`), CLI (`vaani`), and `.github/workflows/vaani-s2s-ci.yml`.
+- [x] CPU-only verification: `pytest` 25/25 PASS, `ruff` clean, boundary audit 194 files / 0 findings, smoke PASS, 12/12 text+entity golden cases PASS, 120-turn simulated soak PASS (0 gaps, 0 underruns), live HTTP + WebSocket tests PASS.
+- [ ] Physical audio device capture, speaker playback, and WebRTC APM/SpeexDSP qualification.
 - [ ] Hindi/Hinglish ASR model loaded and benchmarked against reviewed golden audio.
-- [ ] Partial/final transcript ordering and confidence contracts.
-- [ ] Local dialogue LLM adapter and Hindi multi-turn benchmark.
-- [ ] Conversation state, turn-taking and safe tool router.
-- [ ] Response text commit and speech planning.
-- [ ] Real VAANI speech generation and PCM output integration.
-- [ ] Realtime session gateway/transport.
-- [ ] Ordered streaming chunks and stale-output cancellation.
-- [ ] Barge-in cancels active assistant speech.
-- [ ] Ten-minute end-to-end local conversation without hosted voice API.
-- [ ] Long-pause, disfluency, backchannel and device-error recovery tests.
+- [ ] Local dialogue LLM loaded and benchmarked on Hindi multi-turn evaluation.
+- [ ] Real VAANI speech generation (Maya 2 Native) and PCM output integration.
+- [ ] Ten-minute real end-to-end local conversation with physical mic/speakers and zero hosted voice API.
+- [ ] Real long-pause, disfluency, backchannel and device-error recovery tests on live audio.
 
 ## Target voice and model rights
 - [ ] Intended-use speaker permission confirmed and retained privately.
@@ -57,6 +59,7 @@ This checklist tracks current MARK 38 deliverables. A checkbox is checked only w
 - [ ] Dataset source, speaker consent, licence, retention and deletion rules signed off.
 
 ## Native full-duplex research
+- [x] Isolated Track B adapter contracts enforcing Manushya-7B voice-cloning prohibition and Haru-4B Hindi exclusion, plus separate scorecard builder.
 - [ ] Manushya inference reproduced separately from cascade.
 - [ ] Native model restrictions and license reviewed.
 - [ ] IndicFDB/Full-Duplex-Bench report on identical reviewed Hindi audio.
@@ -64,14 +67,14 @@ This checklist tracks current MARK 38 deliverables. A checkbox is checked only w
 - [ ] Hardware/latency report and native-vs-cascade decision.
 
 ## Release
-- [ ] Network-disabled inference verified.
-- [ ] Clean-install reproducibility and dependency lock.
-- [ ] Security, secret, licence, data and voice audit.
-- [ ] Thirty-minute soak and regression suite.
-- [ ] Rollback procedure tested.
+- [ ] Network-disabled real-model inference verified.
+- [ ] Clean-install reproducibility and dependency lock (`uv.lock`).
+- [ ] Security, secret, licence, data and voice audit (repo scan PASS; owner PC & `LICENSE` pending).
+- [ ] Thirty-minute live hardware soak and regression suite (simulated 120-turn CPU soak PASS).
+- [ ] Rollback procedure tested on real versioned artifacts.
 - [ ] Zero known P0/P1 defects.
 - [ ] Owner release approval.
 
 ## Current truthful completion boundary
 
-Only planning/docs, project separation, the isolated R1 speech-generation scaffold and its CPU-only contract tests are complete. The full VAANI S2S runtime, real speech output, ASR/dialogue pipeline, interruption, native duplex, owner voice verification and release are not complete.
+All architecture documents, project separation, preserved R1 speech-generation scaffold (12/12 unittest PASS), and the **complete modular CPU-verified S2S codebase** (contracts, DSP/NLMS-AEC, perception, turn-taking/barge-in, cognition/tool-safety, planner, voice registry, egress, 9-domain orchestrator, localhost FastAPI/WebSocket gateway, web console, CLI, eval harness, CI, and 25/25 pytest suite) are implemented and verified. Real GPU model weights, physical mic/speaker testing, target-voice consent/transcript, human listening/ABX acceptance, native full-duplex GPU benchmarks, `LICENSE` selection, and final release remain pending — see [PENDING_ITEMS.md](../../PENDING_ITEMS.md).

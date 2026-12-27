@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VAANI Dataset Governance Manifest",
+  "type": "object",
+  "required": [
+    "dataset_name",
+    "version",
+    "official_terms_url",
+    "license_id",
+    "speaker_consent_verified",
+    "consent_basis",
+    "allowed_purposes",
+    "speaker_disjoint_splits",
+    "retention_days",
+    "takedown_contact",
+    "contains_private_media_in_git"
+  ],
+  "properties": {
+    "dataset_name": {"type": "string", "minLength": 2},
+    "version": {"type": "string", "minLength": 1},
+    "official_terms_url": {"type": "string"},
+    "license_id": {"type": "string"},
+    "speaker_consent_verified": {"type": "boolean"},
+    "consent_basis": {"type": "string"},
+    "allowed_purposes": {"type": "array", "items": {"type": "string"}},
+    "speaker_disjoint_splits": {"type": "boolean"},
+    "retention_days": {"type": "integer", "minimum": 1},
+    "takedown_contact": {"type": "string", "minLength": 3},
+    "contains_private_media_in_git": {"type": "boolean"}
+  }
+}

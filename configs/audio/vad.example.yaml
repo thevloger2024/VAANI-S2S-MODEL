@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "backend": "energy_spectral_cpu",
+  "sample_rate_hz": 16000,
+  "frame_duration_ms": 20,
+  "energy_threshold_dbfs": -42.0,
+  "noise_floor_margin_db": 8.0,
+  "zcr_min": 0.01,
+  "zcr_max": 0.45,
+  "attack_frames": 2,
+  "hangover_frames": 18,
+  "barge_in_min_frames": 3,
+  "thinking_pause_extra_hangover_ms": 700,
+  "silero_optional_model_path": null
+}

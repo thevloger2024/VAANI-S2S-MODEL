@@ -1,0 +1,19 @@
+# Template ONLY — test and pin exact hashes on your target Linux/WSL2 NVIDIA CUDA 12.8 host.
+FROM nvidia/cuda:12.8.0-runtime-ubuntu24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 python3.11-venv python3-pip ffmpeg libsndfile1 git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+RUN python3.11 -m pip install --no-cache-dir ".[server,audio]"
+
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    VAANI_BIND_HOST=127.0.0.1 \
+    VAANI_OFFLINE_ONLY=1
+
+# Install model-specific backends (Maya 2 Native / Qwen3-ASR / Manushya-7B) in isolated venvs
+# after checking licenses, pinned revisions, and SHA-256 hashes.
+CMD ["python3.11", "-m", "vaani_cli", "preflight"]

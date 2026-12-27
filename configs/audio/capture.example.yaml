@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "device_index": null,
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "sample_format": "pcm_s16le",
+  "frame_duration_ms": 20,
+  "ring_buffer_capacity_frames": 250,
+  "clipping_threshold_abs": 32760,
+  "overload_fraction_limit": 0.01
+}

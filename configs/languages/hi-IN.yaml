@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "language": "hi-IN",
+  "code": "hi",
+  "script": "Deva",
+  "locale_currency_symbol": "₹",
+  "sentence_delimiters": ["।", "॥", "?", "!", "\n"],
+  "thinking_pause_markers": ["अच्छा", "मतलब", "हूँ", "तो", "वैसे", "यानी", "uh", "um", "hmm"],
+  "approved_backchannels": ["हूँ", "हाँ", "अच्छा"],
+  "max_backchannel_cooldown_ms": 6000,
+  "numeral_style": "indian",
+  "pronunciation_overrides": {
+    "AI": "ए आई",
+    "API": "ए पी आई",
+    "S2S": "एस टू एस",
+    "TTS": "टी टी एस",
+    "ASR": "ए एस आर",
+    "VAD": "वी ए डी",
+    "AEC": "ए ई सी",
+    "VAANI": "वाणी"
+  }
+}

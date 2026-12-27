@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "registry_path": "models/registry.yaml",
+  "cache_dir_env": "VAANI_MODEL_CACHE_DIR",
+  "offline_only": true,
+  "allow_silent_download": false
+}

@@ -1,0 +1,35 @@
+name: VAANI S2S CI (CPU)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-suite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install optional server and test tools
+        run: python -m pip install --upgrade pip && pip install ".[server,dev]"
+      - name: Run repository boundary and secret audit
+        run: python scripts/preflight/repo_boundary_audit.py
+      - name: Run pytest suite (unit, contract, integration, realtime, security, soak)
+        run: python -m pytest -v
+      - name: Run end-to-end CPU cascade smoke test
+        run: python scripts/smoke/run_cascade_smoke.py
+      - name: Run golden Hindi/Hinglish text & duplex rule-sim harness
+        run: python scripts/benchmark/eval_harness.py
+      - name: Run ruff lint check
+        run: ruff check packages services apps scripts tests --exclude services/speech-generation/tts/r1-archive

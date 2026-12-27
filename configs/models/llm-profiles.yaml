@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "default_profile": "rule-cpu-test",
+  "profiles": {
+    "rule-cpu-test": {"adapter": "scripted_rule", "model_id": "vaani/rule-dialogue-test-double", "max_context_turns": 16, "offline_only": true, "is_production_model": false},
+    "qwen3.5-4b-local": {"adapter": "qwen_local", "model_id": "Qwen/Qwen3.5-4B", "max_context_turns": 24, "offline_only": true, "requires_license_check": true, "is_production_model": true}
+  }
+}

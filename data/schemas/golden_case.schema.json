@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VAANI Golden Evaluation Case",
+  "type": "object",
+  "required": ["id", "bucket", "language", "raw_text", "expected_spoken_text", "reference_transcript", "critical_entities", "recording_conditions", "reviewer", "audio_path"],
+  "properties": {
+    "id": {"type": "string"},
+    "bucket": {"type": "string"},
+    "language": {"type": "string"},
+    "raw_text": {"type": "string"},
+    "expected_spoken_text": {"type": "string"},
+    "reference_transcript": {"type": "string"},
+    "critical_entities": {"type": "array", "items": {"type": "string"}},
+    "accent": {"type": ["string", "null"]},
+    "recording_conditions": {"type": "string"},
+    "audio_path": {"type": ["string", "null"]},
+    "reviewer": {"type": "string"}
+  }
+}

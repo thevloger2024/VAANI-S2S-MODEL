@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "block_provisional_asr": true,
+  "block_uncommitted_llm": true,
+  "allowlisted_tools": ["get_local_time", "calculate_expression", "session_status", "request_demo_action"],
+  "confirmation_required_tools": ["request_demo_action"],
+  "high_impact_categories": ["delete", "payment", "purchase", "external_message", "account_change"],
+  "idempotency_required": true
+}

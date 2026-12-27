@@ -1,0 +1,19 @@
+[Unit]
+Description=MARK 38 VAANI S2S Local Gateway (localhost-only)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vaani-s2s
+Environment=VAANI_BIND_HOST=127.0.0.1
+Environment=VAANI_OFFLINE_ONLY=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+ExecStart=/opt/vaani-s2s/.venv/bin/vaani serve --host 127.0.0.1 --port 8765 --require-auth
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

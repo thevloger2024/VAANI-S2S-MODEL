@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "default_profile": "replay-cpu-test",
+  "profiles": {
+    "replay-cpu-test": {"adapter": "replay", "model_id": "vaani/replay-asr-test-double", "sample_rate_hz": 16000, "supports_streaming": true, "offline_only": true, "is_production_model": false},
+    "qwen3-asr-0.6b": {"adapter": "qwen3_asr", "model_id": "Qwen/Qwen3-ASR-0.6B-hf", "sample_rate_hz": 16000, "supports_streaming": true, "offline_only": true, "is_production_model": true},
+    "qwen3-asr-1.7b": {"adapter": "qwen3_asr", "model_id": "Qwen/Qwen3-ASR-1.7B-hf", "sample_rate_hz": 16000, "supports_streaming": true, "offline_only": true, "is_production_model": true},
+    "indic-conformer-hi": {"adapter": "indic_conformer", "model_id": "ai4bharat/indic-conformer-600m-multilingual", "sample_rate_hz": 16000, "supports_streaming": false, "offline_only": true, "is_production_model": true}
+  }
+}
