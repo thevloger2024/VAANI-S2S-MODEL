@@ -64,6 +64,7 @@ where = [
   "services/realtime-gateway",
   "services/native-duplex-lab",
   "apps/cli",
+  "apps/desktop-client",
 ]
 
 [tool.pytest.ini_options]
@@ -89,6 +90,7 @@ pythonpath = [
   "services/realtime-gateway",
   "services/native-duplex-lab",
   "apps/cli",
+  "apps/desktop-client",
 ]
 
 [tool.ruff]

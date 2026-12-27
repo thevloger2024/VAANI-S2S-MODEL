@@ -119,8 +119,13 @@
         <div class="row">
           <button class="primary" id="startBtn" type="button">Start Session</button>
           <button class="primary" id="sendBtn" type="button" disabled>Run Turn</button>
+          <button id="wsBtn" type="button" disabled>Connect WebSocket</button>
+          <button id="rtcBtn" type="button" disabled>Connect WebRTC Audio</button>
           <button class="danger" id="bargeBtn" type="button" disabled>Interrupt / Barge-In</button>
           <button id="closeBtn" type="button" disabled>Close &amp; Delete Memory</button>
+        </div>
+        <div class="row">
+          <audio id="webrtcAudio" autoplay controls aria-label="WebRTC assistant audio stream" style="width: 100%;"></audio>
         </div>
         <h2 style="margin-top: 18px;">Event &amp; Transcript Log</h2>
         <div class="log" id="eventLog" role="log" aria-live="polite"></div>
@@ -144,13 +149,18 @@
   </main>
   <script>
     let sessionId = null;
+    let ws = null;
+    let rtcPc = null;
     const logEl = document.getElementById("eventLog");
     const stateBadge = document.getElementById("stateBadge");
     const healthBadge = document.getElementById("healthBadge");
     const startBtn = document.getElementById("startBtn");
     const sendBtn = document.getElementById("sendBtn");
+    const wsBtn = document.getElementById("wsBtn");
+    const rtcBtn = document.getElementById("rtcBtn");
     const bargeBtn = document.getElementById("bargeBtn");
     const closeBtn = document.getElementById("closeBtn");
+    const rtcAudio = document.getElementById("webrtcAudio");
 
     function appendLog(line) {
       const ts = new Date().toISOString().slice(11, 23);
@@ -190,9 +200,59 @@
       document.getElementById("kpiSession").textContent = sessionId;
       stateBadge.textContent = `State: ${res.state}`;
       sendBtn.disabled = false;
+      wsBtn.disabled = false;
+      rtcBtn.disabled = false;
       bargeBtn.disabled = false;
       closeBtn.disabled = false;
       appendLog(`session.ready -> ${sessionId}`);
+    });
+
+    wsBtn.addEventListener("click", () => {
+      if (!sessionId || ws) return;
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      ws = new WebSocket(`${proto}//${location.host}/ws/sessions/${sessionId}`);
+      ws.onopen = () => appendLog(`ws.connected -> ${sessionId}`);
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "turn.result") {
+          const t = msg.turn;
+          stateBadge.textContent = `State: ${msg.state}`;
+          document.getElementById("kpiGen").textContent = String(t.generation_id);
+          document.getElementById("kpiPlayed").textContent = String(t.chunks_played);
+          appendLog(`WS USER [gen=${t.generation_id}]: ${t.user_text}`);
+          appendLog(`WS ASSISTANT: ${t.assistant_text}`);
+        } else {
+          appendLog(`WS event: ${msg.type}`);
+        }
+      };
+      ws.onclose = () => {
+        ws = null;
+        appendLog("ws.closed");
+      };
+    });
+
+    rtcBtn.addEventListener("click", async () => {
+      if (!sessionId) return;
+      if (rtcPc) {
+        rtcPc.close();
+        rtcPc = null;
+      }
+      rtcPc = new RTCPeerConnection();
+      rtcPc.ontrack = (ev) => {
+        if (ev.streams && ev.streams[0]) {
+          rtcAudio.srcObject = ev.streams[0];
+        }
+      };
+      rtcPc.addTransceiver("audio", {direction: "recvonly"});
+      const offer = await rtcPc.createOffer();
+      await rtcPc.setLocalDescription(offer);
+      const ans = await fetch(`/api/sessions/${sessionId}/webrtc/offer`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({sdp: rtcPc.localDescription.sdp, type: rtcPc.localDescription.type})
+      }).then(r => r.json());
+      await rtcPc.setRemoteDescription(ans);
+      appendLog(`webrtc.connected -> ${sessionId}`);
     });
 
     sendBtn.addEventListener("click", async () => {
@@ -202,6 +262,10 @@
       const bargeRaw = document.getElementById("bargeInput").value.trim();
       const payload = {text, emotion};
       if (bargeRaw !== "") payload.barge_in_after_chunks = Number(bargeRaw);
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({type: "turn", ...payload}));
+        return;
+      }
       const res = await fetch(`/api/sessions/${sessionId}/turn`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -218,6 +282,10 @@
 
     bargeBtn.addEventListener("click", async () => {
       if (!sessionId) return;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({type: "barge_in"}));
+        return;
+      }
       const res = await fetch(`/api/sessions/${sessionId}/barge-in`, {method: "POST"}).then(r => r.json());
       stateBadge.textContent = `State: ${res.state}`;
       appendLog(`output.cancelled -> gen=${res.cancelled_generation_id}`);
@@ -225,10 +293,14 @@
 
     closeBtn.addEventListener("click", async () => {
       if (!sessionId) return;
+      if (ws) ws.close();
+      if (rtcPc) { rtcPc.close(); rtcPc = null; }
       await fetch(`/api/sessions/${sessionId}`, {method: "DELETE"});
       appendLog(`session.closed -> ${sessionId} (ephemeral memory deleted)`);
       sessionId = null;
       sendBtn.disabled = true;
+      wsBtn.disabled = true;
+      rtcBtn.disabled = true;
       bargeBtn.disabled = true;
       closeBtn.disabled = true;
       stateBadge.textContent = "State: closed";
